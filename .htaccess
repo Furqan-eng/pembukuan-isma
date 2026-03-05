@@ -1,0 +1,11 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /pembukuan_isma/
+
+    # Jika file atau folder ada, langsung akses
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Redirect ke index.php
+    RewriteRule ^(.*)$ index.php/$1 [L]
+</IfModule>
